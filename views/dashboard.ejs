@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Panel de Evidencias</title>
+    <style>
+        body { font-family: sans-serif; background: #1a1a1a; color: #eee; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #444; padding: 12px; text-align: left; }
+        th { background: #333; }
+        .method { font-weight: bold; color: #ffca28; }
+        .ip { color: #4fc3f7; }
+    </style>
+</head>
+<body>
+    <h1>Logs de Incidentes Forenses</h1>
+    <form action="/admin/logs" method="GET">
+        <input type="text" name="method" placeholder="Filtrar por método (GET/POST)">
+        <button type="submit">Filtrar</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>IP Atacante</th>
+                <th>Método</th>
+                <th>Payload (Evidencia)</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% logs.forEach(log => { %>
+            <tr>
+                <td><%= log.id %></td>
+                <td class="ip"><%= log.ip_address %></td>
+                <td class="method"><%= log.method %></td>
+                <td><code><%= log.payload %></code></td>
+                <td><%= log.created_at %></td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</body>
+</html>
+

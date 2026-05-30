@@ -1,0 +1,17 @@
+{
+  "name": "honeypot",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.10.0",
+    "chalk": "^4.1.2",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "http-errors": "^2.0.1",
+    "morgan": "^1.10.1",
+    "redis": "^4.6.10"
+  }
+}

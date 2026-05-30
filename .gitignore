@@ -1,0 +1,3 @@
+node_modules/
+forensics.db
+.env
